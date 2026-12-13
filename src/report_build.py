@@ -52,7 +52,7 @@ def _fixlatex(latex):
 def eq(latex, fs=12.6, label=None):
     """Рендер формулы mathtext -> PNG, возврат HTML-блока."""
     latex = _fixlatex(latex)
-    key = hashlib.md5((latex + str(fs)).encode()).hexdigest()[:16]
+    key = hashlib.md5((latex + str(fs) + str(DPI)).encode()).hexdigest()[:16]
     path = os.path.join(EQD, key + '.png')
     if not os.path.exists(path):
         fig = plt.figure(figsize=(0.01, 0.01))
@@ -74,7 +74,7 @@ def eq(latex, fs=12.6, label=None):
 
 def _inline_img(latex, fs=7.5):
     latex = _fixlatex(latex)
-    key = hashlib.md5(('I' + latex + str(fs)).encode()).hexdigest()[:16]
+    key = hashlib.md5(('I' + latex + str(fs) + str(DPI)).encode()).hexdigest()[:16]
     path = os.path.join(EQD, key + '.png')
     if not os.path.exists(path):
         fg = plt.figure(figsize=(0.01, 0.01))
@@ -215,5 +215,12 @@ def build(body, out_pdf, out_html, css=None):
     with open(out_html, 'w', encoding='utf-8') as f:
         f.write(html)
     from weasyprint import HTML
-    HTML(string=html, base_url=os.path.join(ROOT, 'report')).write_pdf(out_pdf)
+    # base_url задаётся относительным, чтобы PDF не зависел от каталога сборки
+    here = os.path.join(ROOT, 'report')
+    cwd = os.getcwd()
+    os.chdir(here)
+    try:
+        HTML(string=html, base_url='.').write_pdf(out_pdf)
+    finally:
+        os.chdir(cwd)
     return out_pdf
