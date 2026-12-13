@@ -9,6 +9,8 @@ results/*.npz
 # --- собранный HTML (PDF отчёта хранится в репозитории)
 report/*.html
 report/pv/
+notes/*.html
+notes/pv/
 
 # --- материалы курса (лекции) не распространяем
 docs_text/
