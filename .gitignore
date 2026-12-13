@@ -1,0 +1,26 @@
+# --- скачанные данные (восстанавливаются скриптом src/fetch_data.py)
+data/*.csv
+data/*.yaml
+data/*.ulg
+
+# --- промежуточные массивы (восстанавливаются прогоном src/run_final.py)
+results/*.npz
+
+# --- собранный HTML (PDF отчёта хранится в репозитории)
+report/*.html
+report/pv/
+
+# --- материалы курса (лекции) не распространяем
+docs_text/
+
+# --- служебное
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
+
+# --- кэш формул и векторные дубликаты рисунков (пересоздаются при сборке отчёта)
+report/fig/eq/
+report/fig/*.pdf
+results/*.log
